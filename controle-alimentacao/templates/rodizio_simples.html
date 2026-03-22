@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodízio de Turmas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: white;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .turno-title {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+        }
+        a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Rodízio de Turmas</h1>
+
+        <div class="card">
+            <h2 class="turno-title">🌅 Manhã</h2>
+            <table>
+                <tr>
+                    <th>Turma</th>
+                    <th>Série</th>
+                    <th>Total Alunos</th>
+                </tr>
+                {% for turma in turmas_manha %}
+                <tr>
+                    <td>{{ turma[1] }}</td>
+                    <td>{{ turma[2] }}</td>
+                    <td>{{ turma[4] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h2 class="turno-title">🌆 Tarde</h2>
+            <table>
+                <tr>
+                    <th>Turma</th>
+                    <th>Série</th>
+                    <th>Total Alunos</th>
+                </tr>
+                {% for turma in turmas_tarde %}
+                <tr>
+                    <td>{{ turma[1] }}</td>
+                    <td>{{ turma[2] }}</td>
+                    <td>{{ turma[4] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <a href="/" class="back-link">← Voltar</a>
+    </div>
+</body>
+</html>

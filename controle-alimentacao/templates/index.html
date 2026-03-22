@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Alimentação Escolar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Sistema de Controle de Alimentação</h1>
+
+        <div class="cards">
+            <a href="/presenca" class="card">
+                <div class="icon">📋</div>
+                <h2>Registrar Presença</h2>
+                <p>Registre a quantidade de alunos presentes por turma</p>
+            </a>
+
+            <a href="/calcular" class="card">
+                <div class="icon">🧮</div>
+                <h2>Calcular Comida</h2>
+                <p>Calcule automaticamente as quantidades necessárias</p>
+            </a>
+
+            <a href="/rodizio" class="card">
+                <div class="icon">🔄</div>
+                <h2>Rodízio de Turmas</h2>
+                <p>Visualize o rodízio dos horários de refeição</p>
+            </a>
+        </div>
+
+        <footer>
+            <p>Sistema desenvolvido para otimizar a alimentação escolar</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Presença</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .info {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Registrar Presença por Turma</h1>
+
+        <div class="card">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Selecione a Turma:</label>
+                    <select name="turma_id" id="turma" required onchange="atualizarTotal()">
+                        <option value="">-- Selecione --</option>
+                        {% for turma in turmas %}
+                        <option value="{{ turma[0] }}" data-total="{{ turma[4] }}">
+                            {{ turma[1] }} - {{ turma[2] }} ({{ turma[3] }}) - Total: {{ turma[4] }} alunos
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Número de Alunos Presentes:</label>
+                    <input type="number" name="presentes" id="presentes" required min="0" oninput="calcularAusentes()">
+                    <div class="info" id="info-ausentes"></div>
+                </div>
+
+                <input type="hidden" name="total_alunos" id="total_alunos">
+
+                <button type="submit">✅ Registrar Presença</button>
+            </form>
+        </div>
+
+        <a href="/" class="back-link">← Voltar ao início</a>
+    </div>
+
+    <script>
+        function atualizarTotal() {
+            const select = document.getElementById('turma');
+            const selectedOption = select.options[select.selectedIndex];
+            const totalAlunos = selectedOption.getAttribute('data-total');
+            document.getElementById('total_alunos').value = totalAlunos;
+            calcularAusentes();
+        }
+
+        function calcularAusentes() {
+            const total = parseInt(document.getElementById('total_alunos').value) || 0;
+            const presentes = parseInt(document.getElementById('presentes').value) || 0;
+            const ausentes = total - presentes;
+
+            const infoDiv = document.getElementById('info-ausentes');
+            if (ausentes >= 0) {
+                infoDiv.innerHTML = `Ausentes: ${ausentes} aluno(s)`;
+            } else {
+                infoDiv.innerHTML = `⚠️ Número de presentes não pode ser maior que o total da turma!`;
+                infoDiv.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>

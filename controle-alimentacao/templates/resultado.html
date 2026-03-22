@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado do Cálculo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .total-alunos {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .total-alunos h2 {
+            font-size: 2rem;
+        }
+
+        .quantidades {
+            display: grid;
+            gap: 15px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .item-nome {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .item-qtd {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .relatorio {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+
+        .btn-imprimir {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-voltar {
+            background: #718096;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        button:hover, .btn-voltar:hover {
+            transform: scale(1.02);
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Cálculo de Alimentação</h1>
+
+        <div class="card">
+            <div class="total-alunos">
+                <h2>👥 {{ total_alunos }} alunos presentes</h2>
+                <p>Quantidades calculadas com base nesse total</p>
+            </div>
+
+            <div class="quantidades">
+                {% for nome, dados in quantidades.items() %}
+                <div class="item">
+                    <span class="item-nome">{{ nome }}</span>
+                    <span class="item-qtd">{{ dados.detalhado }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 15px;">📄 Ordem de Produção</h3>
+            <div class="relatorio">{{ relatorio }}</div>
+
+            <div class="buttons">
+                <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
+                <a href="/" class="btn-voltar" style="padding: 12px;">← Voltar</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
